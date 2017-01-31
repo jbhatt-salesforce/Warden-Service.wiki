@@ -32,10 +32,10 @@ Provides methods to manage policies.
 
 
 ##Get Policies    
-Get Argus alert information on all alerts.     
+Returns all policies for the specified query params, which are username, policyId, service, name. All query params are optional. 
 
 **Resource URL**   
-`/alerts`
+`/policy`
 
 **Available Version**  
 1.0     
@@ -47,32 +47,68 @@ GET
 
 |Name   |Type   |Description   |
 |---|---|---|
-|alertname   |string   |Alert name   |
-|ownername   |string   |Owner of the alert   |   
+|username   |string   |User name   |
+|policyId   |string   |Policy Id   | 
+|service   |string   |Service name   |
+|name   |string   |Policy name   |  
 
 **Example Response Body**    
 
-
-
     [{
-        "id": 100868,
-        "createdById": 1,
-        "createdDate": 1422483200579,
-        "modifiedById": 1,
-        "modifiedDate": 1444405128804,
-        "name": "P95TRUST Alert",
-        "expression": "-24h:myhost.dc0:p95trust:max",
-        "cronEntry": "*/15 * * * *",
-        "enabled": true,
-          
+        "entity": {
+            "type":"policy",
+            "aggregator":"AVG",
+            "createdById":1,
+            "createdDate":1472847819167,
+            "cronEntry":"0 */4 * * *",
+            "defaultValue":0.0,
+            "id":1,
+            "modifiedById":10,
+            "modifiedDate":1472847819167,
+            "name":"TestName",
+            "owners":[  
+               "TestOwner"
+            ],
+            "service":"TestService",
+            "subSystem":"TestSubSystem",
+            "suspensionLevels":[  
+               {  
+                  "createdById":1,
+                  "createdDate":1472847819167,
+                  "id":1,
+                  "infractionCount":1,
+                  "levelNumber":1,
+                  "modifiedById":10,
+                  "modifiedDate":1472847819167,
+                  "policyId":1,
+                  "suspensionTime":3600000
+               }
+            ],
+            "thresholds":[  
+               0.0
+            ],
+            "timeUnit":"5min",
+            "triggerType":"BETWEEN",
+            "users":[  
+               "TestUser"
+            ] 
+        },
+        "meta":{  
+            "href":"TestHref",
+            "status":"200",
+            "verb":"GET",
+            "message":"You are subject to this policy.",
+            "uiMessage":"You are subject to this policy.",
+            "devMessage":"You are subject to this policy."
+         }          
     }]
 
 
 ##Create Policies   
-Create Argus alerts.    
+Create WaaS policies.    
 
 **Resource URL**   
-`/alerts`
+`/policy`
 
 **Available Version**  
 1.0     
@@ -80,36 +116,170 @@ Create Argus alerts.
 **HTTP Methods**  
 POST
 
-**Request Parameters**   
+**Request Body**   
 
 |Name   |Type   |Description   |
 |---|---|---|
-|body   |alert   |   |    
+|body   |policies   |   |    
+
+**Example Request Body**    
+
+    [{
+        "aggregator":"AVG",
+        "cronEntry":"0 */4 * * *",
+        "defaultValue":0.0,
+        "name":"TestName",
+        "owners":[  
+            "TestOwner"
+        ],
+        "service":"TestService",
+        "subSystem":"TestSubSystem",
+        "suspensionLevels":[  
+           {  
+              "infractionCount":1,
+              "levelNumber":1,
+              "suspensionTime":3600000
+           }
+        ],
+        "thresholds":[  
+           0.0
+        ],
+        "timeUnit":"5min",
+        "triggerType":"BETWEEN",
+        "users":[  
+           "TestUser"
+        ] 
+    }]
+
+
+**Example Response Body**    
+
+    [{
+        "entity": {
+            "type":"policy",
+            "aggregator":"AVG",
+            "createdById":1,
+            "createdDate":1472847819167,
+            "cronEntry":"0 */4 * * *",
+            "defaultValue":0.0,
+            "id":1,
+            "modifiedById":10,
+            "modifiedDate":1472847819167,
+            "name":"TestName",
+            "owners":[  
+               "TestOwner"
+            ],
+            "service":"TestService",
+            "subSystem":"TestSubSystem",
+            "suspensionLevels":[  
+               {  
+                  "createdById":1,
+                  "createdDate":1472847819167,
+                  "id":1,
+                  "infractionCount":1,
+                  "levelNumber":1,
+                  "modifiedById":10,
+                  "modifiedDate":1472847819167,
+                  "policyId":1,
+                  "suspensionTime":3600000
+               }
+            ],
+            "thresholds":[  
+               0.0
+            ],
+            "timeUnit":"5min",
+            "triggerType":"BETWEEN",
+            "users":[  
+               "TestUser"
+            ] 
+        },
+        "meta":{  
+            "href":"TestHref",
+            "status":"200",
+            "verb":"GET",
+            "message":"Successfully created policy.",
+            "uiMessage":"Successfully created policy.",
+            "devMessage":"Successfully created policy."
+         }          
+    }]
+
 
 ##Delete Policies   
-Get Argus alerts by specific ID.    
+Delete WaaS policies by specific IDs.    
 
 **Resource URL**   
-`/alerts/{alertId}`
+`/policy/`
 
 **Available Version**  
 1.0     
 
 **HTTP Methods**  
-GET    
+DELETE    
 
-**Path Parameter**   
+**Query Parameters**   
 
 |Name   |Type   |Description   |
 |---|---|---|
-|alertId   |biginteger   |ID of the alert object   | 
+|policyId   |string   |Policy Id   |
+
+
+**Example Response Body**    
+
+    [{
+        "entity": {
+            "type":"policy",
+            "aggregator":"AVG",
+            "createdById":1,
+            "createdDate":1472847819167,
+            "cronEntry":"0 */4 * * *",
+            "defaultValue":0.0,
+            "id":1,
+            "modifiedById":10,
+            "modifiedDate":1472847819167,
+            "name":"TestName",
+            "owners":[  
+               "TestOwner"
+            ],
+            "service":"TestService",
+            "subSystem":"TestSubSystem",
+            "suspensionLevels":[  
+               {  
+                  "createdById":1,
+                  "createdDate":1472847819167,
+                  "id":1,
+                  "infractionCount":1,
+                  "levelNumber":1,
+                  "modifiedById":10,
+                  "modifiedDate":1472847819167,
+                  "policyId":1,
+                  "suspensionTime":3600000
+               }
+            ],
+            "thresholds":[  
+               0.0
+            ],
+            "timeUnit":"5min",
+            "triggerType":"BETWEEN",
+            "users":[  
+               "TestUser"
+            ] 
+        },
+        "meta":{  
+            "href":"TestHref",
+            "status":"200",
+            "verb":"GET",
+            "message":"Successfully deleted policy.",
+            "uiMessage":"Successfully deleted policy.",
+            "devMessage":"Successfully deleted policy."
+         }          
+    }]
 
 
 ##Update Policies    
-Update Argus alerts by specific ID.    
+Update WaaS policies by specific IDs.    
 
 **Resource URL**   
-`/alerts/{alertId}`
+`/policy/`
 
 **Available Version**  
 1.0     
@@ -117,23 +287,115 @@ Update Argus alerts by specific ID.
 **HTTP Methods**  
 PUT    
 
-**Path Parameter**   
+**Request Body**   
 
 |Name   |Type   |Description   |
 |---|---|---|
-|alertId   |biginteger   |ID of the alert object   | 
+|body   |policies   |   |  
+
+**Example Request Body**    
+
+    [{
+        "aggregator":"AVG",
+        "createdById":1,
+        "createdDate":1472847819167,
+        "cronEntry":"0 */4 * * *",
+        "defaultValue":0.0,
+        "id":1,
+        "modifiedById":10,
+        "modifiedDate":1472847819167,
+        "name":"TestName",
+        "owners":[  
+            "TestOwner"
+        ],
+        "service":"TestService",
+        "subSystem":"TestSubSystem",
+        "suspensionLevels":[  
+           {  
+              "createdById":1,
+              "createdDate":1472847819167,
+              "id":1
+              "infractionCount":1,
+              "levelNumber":1,
+              "modifiedById":10,
+              "modifiedDate":1472847819167,
+              "policyId":1,
+              "suspensionTime":3600000
+           }
+        ],
+        "thresholds":[  
+           0.0
+        ],
+        "timeUnit":"5min",
+        "triggerType":"BETWEEN",
+        "users":[  
+           "TestUser"
+        ] 
+    }]    
 
 **Response Body**   
+
 |Name   |Type   |Description   |
 |---|---|---|
-|body   |alert   |   | 
-   
+|body   |policies   |   | 
 
+**Example Response Body**    
+
+    [{
+        "entity": {
+            "type":"policy",
+            "aggregator":"AVG",
+            "createdById":1,
+            "createdDate":1472847819167,
+            "cronEntry":"0 */4 * * *",
+            "defaultValue":0.0,
+            "id":1,
+            "modifiedById":10,
+            "modifiedDate":1472847819167,
+            "name":"TestName",
+            "owners":[  
+               "TestOwner"
+            ],
+            "service":"TestService",
+            "subSystem":"TestSubSystem",
+            "suspensionLevels":[  
+               {  
+                  "createdById":1,
+                  "createdDate":1472847819167,
+                  "id":1,
+                  "infractionCount":1,
+                  "levelNumber":1,
+                  "modifiedById":10,
+                  "modifiedDate":1472847819167,
+                  "policyId":1,
+                  "suspensionTime":3600000
+               }
+            ],
+            "thresholds":[  
+               0.0
+            ],
+            "timeUnit":"5min",
+            "triggerType":"BETWEEN",
+            "users":[  
+               "TestUser"
+            ] 
+        },
+        "meta":{  
+            "href":"TestHref",
+            "status":"200",
+            "verb":"GET",
+            "message":"Successfully updated policy.",
+            "uiMessage":"Successfully updated policy.",
+            "devMessage":"Successfully udated policy."
+         }          
+    }]
+
+   
 ##Get a Policy    
-Get Argus alerts by specific ID.    
+Get a WaaS policy by specific ID.    
 
 **Resource URL**   
-`/alerts/{alertId}`
+`/policy/{policyId}`
 
 **Available Version**  
 1.0     
@@ -145,41 +407,73 @@ GET
 
 |Name   |Type   |Description   |
 |---|---|---|
-|alertId   |biginteger   |ID of the alert object   | 
+|policyId   |string   |policy ID   | 
 
+**Response Body**   
+
+|Name   |Type   |Description   |
+|---|---|---|
+|body   |policy   |   |
+
+**Example Response Body**    
+
+    {
+        "entity": {
+            "type":"policy",
+            "aggregator":"AVG",
+            "createdById":1,
+            "createdDate":1472847819167,
+            "cronEntry":"0 */4 * * *",
+            "defaultValue":0.0,
+            "id":1,
+            "modifiedById":10,
+            "modifiedDate":1472847819167,
+            "name":"TestName",
+            "owners":[  
+               "TestOwner"
+            ],
+            "service":"TestService",
+            "subSystem":"TestSubSystem",
+            "suspensionLevels":[  
+               {  
+                  "createdById":1,
+                  "createdDate":1472847819167,
+                  "id":1,
+                  "infractionCount":1,
+                  "levelNumber":1,
+                  "modifiedById":10,
+                  "modifiedDate":1472847819167,
+                  "policyId":1,
+                  "suspensionTime":3600000
+               }
+            ],
+            "thresholds":[  
+               0.0
+            ],
+            "timeUnit":"5min",
+            "triggerType":"BETWEEN",
+            "users":[  
+               "TestUser"
+            ] 
+        },
+        "meta":{  
+            "href":"TestHref",
+            "status":"200",
+            "verb":"GET",
+            "message":"You are subject to this policy.",
+            "uiMessage":"You are subject to this policy.",
+            "devMessage":"You are subject to this policy."
+         }          
+    }
 
 ##Delete a Policy    
-Update Argus alerts by specific ID.    
+Delete a WaaS policy by specific ID.    
 
 **Resource URL**   
-`/alerts/{alertId}`
+`/policy/{policyId}`
 
 **Available Version**  
 1.0     
-
-**HTTP Methods**  
-PUT    
-
-**Path Parameter**   
-
-|Name   |Type   |Description   |
-|---|---|---|
-|alertId   |biginteger   |ID of the alert object   | 
-
-**Response Body**   
-|Name   |Type   |Description   |
-|---|---|---|
-|body   |alert   |   | 
-   
-
-##Update a Policy    
-Delete Argus alerts by specific ID. Associated triggers are not deleted from the alert.    
-
-**Resource URL**   
-`/alerts/{alertId}`
-
-**Available Version**  
-2.0     
 
 **HTTP Methods**  
 DELETE    
@@ -188,14 +482,191 @@ DELETE
 
 |Name   |Type   |Description   |
 |---|---|---|
-|alertId   |biginteger   |   | 
+|policyId   |string   |policy ID   | 
 
+**Response Body** 
+  
+|Name   |Type   |Description   |
+|---|---|---|
+|body   |policy   |   | 
 
-##Get Levels for Specific Policy    
-Get Argus notifications for alerts by specific ID. Associated triggers are not deleted from the alert.    
+**Example Response Body**    
+
+    {
+        "entity": {
+            "type":"policy",
+            "aggregator":"AVG",
+            "createdById":1,
+            "createdDate":1472847819167,
+            "cronEntry":"0 */4 * * *",
+            "defaultValue":0.0,
+            "id":1,
+            "modifiedById":10,
+            "modifiedDate":1472847819167,
+            "name":"TestName",
+            "owners":[  
+               "TestOwner"
+            ],
+            "service":"TestService",
+            "subSystem":"TestSubSystem",
+            "suspensionLevels":[  
+               {  
+                  "createdById":1,
+                  "createdDate":1472847819167,
+                  "id":1,
+                  "infractionCount":1,
+                  "levelNumber":1,
+                  "modifiedById":10,
+                  "modifiedDate":1472847819167,
+                  "policyId":1,
+                  "suspensionTime":3600000
+               }
+            ],
+            "thresholds":[  
+               0.0
+            ],
+            "timeUnit":"5min",
+            "triggerType":"BETWEEN",
+            "users":[  
+               "TestUser"
+            ] 
+        },
+        "meta":{  
+            "href":"TestHref",
+            "status":"200",
+            "verb":"GET",
+            "message":"Successfully deleted policy.",
+            "uiMessage":"Successfully deleted policy.",
+            "devMessage":"Successfully deleted policy."
+         }          
+    }   
+
+##Update a Policy    
+Update a WaaS policy by specific ID. Associated suspension levels are deleted from the policy.    
 
 **Resource URL**   
-`/alerts/{alertId}/notifications`
+`/policy/{policyId}`
+
+**Available Version**  
+1.0     
+
+**HTTP Methods**  
+PUT    
+
+**Path Parameter**   
+
+|Name   |Type   |Description   |
+|---|---|---|
+|policyId   |string   |   | 
+
+**Request Body**   
+
+|Name   |Type   |Description   |
+|---|---|---|
+|body   |policy   |   |  
+
+**Example Request Body**    
+
+    {
+        "aggregator":"AVG",
+        "createdById":1,
+        "createdDate":1472847819167,
+        "cronEntry":"0 */4 * * *",
+        "defaultValue":0.0,
+        "id":1,
+        "modifiedById":10,
+        "modifiedDate":1472847819167,
+        "name":"TestName",
+        "owners":[  
+            "TestOwner"
+        ],
+        "service":"TestService",
+        "subSystem":"TestSubSystem",
+        "suspensionLevels":[  
+           {  
+              "createdById":1,
+              "createdDate":1472847819167,
+              "id":1
+              "infractionCount":1,
+              "levelNumber":1,
+              "modifiedById":10,
+              "modifiedDate":1472847819167,
+              "policyId":1,
+              "suspensionTime":3600000
+           }
+        ],
+        "thresholds":[  
+           0.0
+        ],
+        "timeUnit":"5min",
+        "triggerType":"BETWEEN",
+        "users":[  
+           "TestUser"
+        ] 
+    }    
+
+**Response Body**   
+
+|Name   |Type   |Description   |
+|---|---|---|
+|body   |policy   |   |
+
+**Example Response Body**    
+
+    {
+        "entity": {
+            "type":"policy",
+            "aggregator":"AVG",
+            "createdById":1,
+            "createdDate":1472847819167,
+            "cronEntry":"0 */4 * * *",
+            "defaultValue":0.0,
+            "id":1,
+            "modifiedById":10,
+            "modifiedDate":1472847819167,
+            "name":"TestName",
+            "owners":[  
+               "TestOwner"
+            ],
+            "service":"TestService",
+            "subSystem":"TestSubSystem",
+            "suspensionLevels":[  
+               {  
+                  "createdById":1,
+                  "createdDate":1472847819167,
+                  "id":1,
+                  "infractionCount":1,
+                  "levelNumber":1,
+                  "modifiedById":10,
+                  "modifiedDate":1472847819167,
+                  "policyId":1,
+                  "suspensionTime":3600000
+               }
+            ],
+            "thresholds":[  
+               0.0
+            ],
+            "timeUnit":"5min",
+            "triggerType":"BETWEEN",
+            "users":[  
+               "TestUser"
+            ] 
+        },
+        "meta":{  
+            "href":"TestHref",
+            "status":"200",
+            "verb":"GET",
+            "message":"Successfully updated policy.",
+            "uiMessage":"Successfully updated policy.",
+            "devMessage":"Successfully updated policy."
+         }          
+    }
+
+##Get Levels for Specific Policy    
+Get suspension levels for policy by specific ID.   
+
+**Resource URL**   
+`/policy/{pid}/level`
 
 **Available Version**  
 1.0     
@@ -207,14 +678,45 @@ GET
 
 |Name   |Type   |Description   |
 |---|---|---|
-|alertId   |biginteger   |   | 
+|pid   |string   |policy ID   | 
+
+**Query Parameters**   
+
+|Name   |Type   |Description   |
+|---|---|---|
+|lid   |string   |Level Id   | 
+
+**Example Response Body**    
+
+    [{
+        "entity": {
+            "type":"suspensionlevel",            
+            "createdById":1,
+            "createdDate":1472847819167,         
+            "id":1,
+            "infractionCount":1,
+            "levelNumber":1,
+            "modifiedById":10,
+            "modifiedDate":1472847819167,
+            "policyId":1,
+            "suspensionTime":3600000,
+        },
+        "meta":{  
+            "href":"TestHref",
+            "status":"200",
+            "verb":"GET",
+            "message":"This is level 1 out of 3.",
+            "uiMessage":"This is level 1 out of 3.",
+            "devMessage":"This is level 1 out of 3."
+         }          
+    }]
 
 
 ##Create Levels for Specific Policy    
-Create notifications for an alert by the unique ID.     
+Create suspension levels for a policy by specific ID.     
 
 **Resource URL**   
-`/alerts/{alertId}/notifications`
+`/policy/{pid}/level`
 
 **Available Version**  
 1.0     
@@ -226,20 +728,60 @@ POST
 
 |Name   |Type   |Description   |
 |---|---|---|
-|alertId   |biginteger   |   | 
+|pid   |string   |   | 
+
+**Request Body**   
+
+|Name   |Type   |Description   |
+|---|---|---|
+|body   |levels   |   |  
+
+**Example Request Body**    
+
+    [{   
+        "infractionCount":1,
+        "levelNumber":1,      
+        "policyId":1,
+        "suspensionTime":3600000
+    }]    
+
 
 **Response Body**
 
 |Name   |Type   |Description   |
 |---|---|---|
-|body   |notification   |   | 
+|body   |levels   |   | 
+
+
+    [{
+        "entity": {
+            "type":"suspensionlevel",            
+            "createdById":1,
+            "createdDate":1472847819167,         
+            "id":1,
+            "infractionCount":1,
+            "levelNumber":1,
+            "modifiedById":10,
+            "modifiedDate":1472847819167,
+            "policyId":1,
+            "suspensionTime":3600000,
+        },
+        "meta":{  
+            "href":"TestHref",
+            "status":"200",
+            "verb":"GET",
+            "message":"Successfully created level.",
+            "uiMessage":"Successfully created level.",
+            "devMessage":"Successfully created level."
+         }          
+    }]
 
 
 ##Delete Levels for Specific Policy    
-Delete all notifications for a specific alert Id. Associated triggers are not deleted from the alert. 
+Delete suspension levels for a policy by specifying deleted IDs.
 
 **Resource URL**   
-`/alerts/{alertId}/notifications`
+`/policy/{pid}/level`
 
 **Available Version**  
 1.0     
@@ -251,33 +793,110 @@ DELETE
 
 |Name   |Type   |Description   |
 |---|---|---|
-|alertId   |biginteger   |   |
+|pid   |string   |   |
+
+**Query Parameters**   
+
+|Name   |Type   |Description   |
+|---|---|---|
+|lid   |string   |Level Id   | 
+
+**Example Response Body**    
+
+    [{
+        "entity": {
+            "type":"suspensionlevel",            
+            "createdById":1,
+            "createdDate":1472847819167,         
+            "id":1,
+            "infractionCount":1,
+            "levelNumber":1,
+            "modifiedById":10,
+            "modifiedDate":1472847819167,
+            "policyId":1,
+            "suspensionTime":3600000,
+        },
+        "meta":{  
+            "href":"TestHref",
+            "status":"200",
+            "verb":"GET",
+            "message":"Successfully deleted level.",
+            "uiMessage":"Successfully deleted level.",
+            "devMessage":"Successfully deleted level."
+         }          
+    }]
 
 
 ##Update Levels for Specific Policy    
-Delete all notifications for a specific alert Id. Associated triggers are not deleted from the alert. 
+Update all suspension levels for a specific policy. 
 
 **Resource URL**   
-`/alerts/{alertId}/notifications`
+`/policy/{pid}/level`
 
 **Available Version**  
 1.0     
 
 **HTTP Methods**  
-DELETE    
+UPDATE    
 
 **Path Parameter**   
 
 |Name   |Type   |Description   |
 |---|---|---|
-|alertId   |biginteger   |   | 
+|pid   |string   |   | 
+
+**Request Body**   
+
+|Name   |Type   |Description   |
+|---|---|---|
+|body   |levels   |   |  
+
+**Example Request Body**    
+
+    [{   
+        "id":1,        
+        "infractionCount":1,
+        "levelNumber":1,      
+        "policyId":1,
+        "suspensionTime":3600000
+    }]    
+
+**Response Body**
+
+|Name   |Type   |Description   |
+|---|---|---|
+|body   |levels   |   | 
+
+
+    [{
+        "entity": {
+            "type":"suspensionlevel",            
+            "createdById":1,
+            "createdDate":1472847819167,         
+            "id":1,
+            "infractionCount":2,
+            "levelNumber":2,
+            "modifiedById":10,
+            "modifiedDate":1472847819167,
+            "policyId":1,
+            "suspensionTime":3600000,
+        },
+        "meta":{  
+            "href":"TestHref",
+            "status":"200",
+            "verb":"GET",
+            "message":"Successfully updated level.",
+            "uiMessage":"Successfully updated level.",
+            "devMessage":"Successfully updated level."
+         }          
+    }]
 
 
 ##Get a Suspension Level for a Policy    
-Get notifications by unique ID. 
+Get a suspension level by unique ID. 
 
 **Resource URL**   
-`/alerts/{alertId}/notifications/{notificationId}`
+`/policy/{pid}/level/{levelId}`
 
 **Available Version**  
 1.0     
@@ -289,41 +908,43 @@ GET
 
 |Name   |Type   |Description   |
 |---|---|---|
-|alertId   |biginteger   |   | 
-|notificationId   |biginteger   |   | 
-
-
-##Delete a Suspension Level for a Policy     
-Update a notification having a given notification ID if associated with the given alert ID.  
-
-**Resource URL**     
-`/alerts/{alertId}/notifications/{notificationId}`       
-
-**Available Version**      
-1.0     
-
-**HTTP Method**   
-PUT    
-
-**Path Parameter**    
-
-|Name   |Type   |Description   |
-|---|---|---|
-|alertId   |biginteger   |   | 
-|notificationId   |biginteger   |   |
+|pid   |string   |policy ID   | 
+|levelId   |string   |level ID   | 
 
 **Response Body**    
 
 |Name   |Type   |Description   |
 |---|---|---|
-|body   |notification   |   |     
+|body   |level   |   | 
 
+    {
+        "entity": {
+            "type":"suspensionlevel",            
+            "createdById":1,
+            "createdDate":1472847819167,         
+            "id":1,
+            "infractionCount":1,
+            "levelNumber":1,
+            "modifiedById":10,
+            "modifiedDate":1472847819167,
+            "policyId":1,
+            "suspensionTime":3600000,
+        },
+        "meta":{  
+            "href":"TestHref",
+            "status":"200",
+            "verb":"GET",
+            "message":"This is level 1 out of 3.",
+            "uiMessage":"This is level 1 out of 3.",
+            "devMessage":"This is level 1 out of 3."
+         }          
+    }
 
-##Update a Suspension Level for a Policy     
-Delete a notification with a specific ID if associated with the given alert ID.  
+##Delete a Suspension Level for a Policy     
+Delete a suspension level for a policy with specific ID.  
 
 **Resource URL**     
-`/alerts/{alertId}/notifications/{notificationId}`       
+`/policy/{pid}/level/{levelId}`       
 
 **Available Version**      
 1.0     
@@ -335,10 +956,104 @@ DELETE
 
 |Name   |Type   |Description   |
 |---|---|---|
-|alertId   |biginteger   |   | 
-|notificationId   |biginteger   |   |
+|pid   |string   |policy ID   | 
+|levelId   |string   |level ID   |
+
+**Response Body**    
+
+|Name   |Type   |Description   |
+|---|---|---|
+|body   |level   |   |     
+
+    {
+        "entity": {
+            "type":"suspensionlevel",            
+            "createdById":1,
+            "createdDate":1472847819167,         
+            "id":1,
+            "infractionCount":1,
+            "levelNumber":1,
+            "modifiedById":10,
+            "modifiedDate":1472847819167,
+            "policyId":1,
+            "suspensionTime":3600000,
+        },
+        "meta":{  
+            "href":"TestHref",
+            "status":"200",
+            "verb":"GET",
+            "message":"Successfully deleted level.",
+            "uiMessage":"Successfully deleted level.",
+            "devMessage":"Successfully deleted level."
+         }          
+    }
+
+##Update a Suspension Level for a Policy     
+Update a suspension level for a policy with a specific ID.  
+
+**Resource URL**     
+`/policy/{pid}/level/{levelId}`       
+
+**Available Version**      
+1.0     
+
+**HTTP Method**   
+UPDATE    
+
+**Path Parameter**    
+
+|Name   |Type   |Description   |
+|---|---|---|
+|pid   |string   |policy ID   | 
+|levelId   |string   |level ID   |
+
+**Request Body**   
+
+|Name   |Type   |Description   |
+|---|---|---|
+|body   |levels   |   |  
+
+**Example Request Body**    
+
+    [{   
+        "id":1,        
+        "infractionCount":1,
+        "levelNumber":1,      
+        "policyId":1,
+        "suspensionTime":3600000
+    }]
+
+**Response Body**    
+
+|Name   |Type   |Description   |
+|---|---|---|
+|body   |level   |   | 
 
 
+    {
+        "entity": {
+            "type":"suspensionlevel",            
+            "createdById":1,
+            "createdDate":1472847819167,         
+            "id":1,
+            "infractionCount":1,
+            "levelNumber":1,
+            "modifiedById":10,
+            "modifiedDate":1472847819167,
+            "policyId":1,
+            "suspensionTime":3600000,
+        },
+        "meta":{  
+            "href":"TestHref",
+            "status":"200",
+            "verb":"GET",
+            "message":"Successfully updated level.",
+            "uiMessage":"Successfully updated level.",
+            "devMessage":"Successfully updated level."
+         }          
+    }
+
+#######===============
 ##Get Infractions for Specific Policy     
 Get all the triggers for the given notification ID.     
 
