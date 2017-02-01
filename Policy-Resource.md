@@ -196,7 +196,7 @@ POST
         "meta":{  
             "href":"TestHref",
             "status":"200",
-            "verb":"GET",
+            "verb":"POST",
             "message":"Successfully created policy.",
             "uiMessage":"Successfully created policy.",
             "devMessage":"Successfully created policy."
@@ -267,7 +267,7 @@ DELETE
         "meta":{  
             "href":"TestHref",
             "status":"200",
-            "verb":"GET",
+            "verb":"DELETE",
             "message":"Successfully deleted policy.",
             "uiMessage":"Successfully deleted policy.",
             "devMessage":"Successfully deleted policy."
@@ -383,7 +383,7 @@ PUT
         "meta":{  
             "href":"TestHref",
             "status":"200",
-            "verb":"GET",
+            "verb":"PUT",
             "message":"Successfully updated policy.",
             "uiMessage":"Successfully updated policy.",
             "devMessage":"Successfully udated policy."
@@ -534,7 +534,7 @@ DELETE
         "meta":{  
             "href":"TestHref",
             "status":"200",
-            "verb":"GET",
+            "verb":"DELETE",
             "message":"Successfully deleted policy.",
             "uiMessage":"Successfully deleted policy.",
             "devMessage":"Successfully deleted policy."
@@ -655,7 +655,7 @@ PUT
         "meta":{  
             "href":"TestHref",
             "status":"200",
-            "verb":"GET",
+            "verb":"PUT",
             "message":"Successfully updated policy.",
             "uiMessage":"Successfully updated policy.",
             "devMessage":"Successfully updated policy."
@@ -769,7 +769,7 @@ POST
         "meta":{  
             "href":"TestHref",
             "status":"200",
-            "verb":"GET",
+            "verb":"POST",
             "message":"Successfully created level.",
             "uiMessage":"Successfully created level.",
             "devMessage":"Successfully created level."
@@ -819,7 +819,7 @@ DELETE
         "meta":{  
             "href":"TestHref",
             "status":"200",
-            "verb":"GET",
+            "verb":"DELETE",
             "message":"Successfully deleted level.",
             "uiMessage":"Successfully deleted level.",
             "devMessage":"Successfully deleted level."
@@ -837,7 +837,7 @@ Update all suspension levels for a specific policy.
 1.0     
 
 **HTTP Methods**  
-UPDATE    
+PUT    
 
 **Path Parameter**   
 
@@ -884,7 +884,7 @@ UPDATE
         "meta":{  
             "href":"TestHref",
             "status":"200",
-            "verb":"GET",
+            "verb":"PUT",
             "message":"Successfully updated level.",
             "uiMessage":"Successfully updated level.",
             "devMessage":"Successfully updated level."
@@ -981,7 +981,7 @@ DELETE
         "meta":{  
             "href":"TestHref",
             "status":"200",
-            "verb":"GET",
+            "verb":"DELETE",
             "message":"Successfully deleted level.",
             "uiMessage":"Successfully deleted level.",
             "devMessage":"Successfully deleted level."
@@ -998,7 +998,7 @@ Update a suspension level for a policy with a specific ID.
 1.0     
 
 **HTTP Method**   
-UPDATE    
+PUT    
 
 **Path Parameter**    
 
@@ -1046,19 +1046,18 @@ UPDATE
         "meta":{  
             "href":"TestHref",
             "status":"200",
-            "verb":"GET",
+            "verb":"PUT",
             "message":"Successfully updated level.",
             "uiMessage":"Successfully updated level.",
             "devMessage":"Successfully updated level."
          }          
     }
 
-#######===============
 ##Get Infractions for Specific Policy     
-Get all the triggers for the given notification ID.     
+Get infractions for the given policy ID.     
 
 **Resource URL**     
-`/alerts/{alertId}/notifications/{notificationId}/triggers`       
+`/policy/{pid}/infraction?iid={infractionId}&username={username}`       
 
 **Available Version**      
 1.0     
@@ -1070,15 +1069,48 @@ GET
 
 |Name   |Type   |Description   |
 |---|---|---|
-|alertId   |biginteger   |   | 
-|notificationId   |biginteger   |   |
+|pid   |string   |policy ID   | 
+
+**Query Parameters**   
+
+|Name   |Type   |Description   |
+|---|---|---|
+|iid   |string   |Infraction Id   | 
+|username   |string   |username   |
+
+**Example Response Body**    
+
+    [{
+        "entity":{  
+         "type":"infraction",
+         "id":1,
+         "createdById":1,
+         "createdDate":1472847819167,
+         "modifiedById":10,
+         "modifiedDate":1472847819167,
+         "value":10.0,
+         "policyId":1,
+         "userId":1,
+         "username":"hpotter",
+         "infractionTimestamp":100000,
+         "expirationTimestamp":-1
+      },
+      "meta":{  
+         "href":"TestHref",
+         "status":"200",
+         "verb":"GET",
+         "message":"Incurred by hpotter at 2019-12-20 12:34:08",
+         "uiMessage":"Incurred by hpotter at 2019-12-20 12:34:08",
+         "devMessage":"Incurred by hpotter at 2019-12-20 12:34:08"
+      }         
+    }]
 
 
 ##Get an Infraction for Specific Policy     
-Get all the triggers for the given notification ID.     
+Get an infraction for the given policy ID.     
 
 **Resource URL**     
-`/alerts/{alertId}/notifications/{notificationId}/triggers`       
+`/policy/{pid}/infraction/{iid}`       
 
 **Available Version**      
 1.0     
@@ -1090,77 +1122,148 @@ GET
 
 |Name   |Type   |Description   |
 |---|---|---|
-|alertId   |biginteger   |   | 
-|notificationId   |biginteger   |   |
+|pid   |string   |policy ID   | 
+|iid   |string   |infraction ID   |
 
+**Example Response Body**    
+
+    {
+        "entity":{  
+         "type":"infraction",
+         "id":1,
+         "createdById":1,
+         "createdDate":1472847819167,
+         "modifiedById":10,
+         "modifiedDate":1472847819167,
+         "value":10.0,
+         "policyId":1,
+         "userId":1,
+         "username":"hpotter",
+         "infractionTimestamp":100000,
+         "expirationTimestamp":-1
+      },
+      "meta":{  
+         "href":"TestHref",
+         "status":"200",
+         "verb":"GET",
+         "message":"Incurred by hpotter at 2019-12-20 12:34:08",
+         "uiMessage":"Incurred by hpotter at 2019-12-20 12:34:08",
+         "devMessage":"Incurred by hpotter at 2019-12-20 12:34:08"
+      }         
+    }
 
 ##Get Suspensions for Specific Policy and User    
-Disassociate all triggers from the notification having the given notification ID.
+Return suspensions for the given policy ID and username.
 
 **Resource URL**     
-`/alerts/{alertId}/notifications/{notificationId}/triggers`       
+`/policy/{pid}/user/{username}/suspension`       
 
 **Available Version**      
-2.0     
+1.0     
 
 **HTTP Method**   
-DELETE    
+GET    
 
 **Path Parameter**    
 
 |Name   |Type   |Description   |
 |---|---|---|
-|alertId   |biginteger   |   | 
-|notificationId   |biginteger   |   |
+|pid   |string   |policy ID   | 
+|username   |string   |username   |
+
+**Query Parameters**   
+
+|Name   |Type   |Description   |
+|---|---|---|
+|sid   |string   |suspension ID   | 
+
+**Example Response Body**    
+
+    [{
+        "entity":{  
+         "type":"infraction",     =======>>>>>>  suspension is special type of infraction, don't feel confused
+         "id":1,
+         "createdById":1,
+         "createdDate":1472847819167,
+         "modifiedById":10,
+         "modifiedDate":1472847819167,
+         "value":10.0,
+         "policyId":1,
+         "userId":1,
+         "username":"hpotter",
+         "infractionTimestamp":100000,
+         "expirationTimestamp":-1
+      },
+      "meta":{  
+         "href":"TestHref",
+         "status":"200",
+         "verb":"GET",
+         "message":"Incurred by hpotter at 2019-12-20 12:34:08",
+         "uiMessage":"Incurred by hpotter at 2019-12-20 12:34:08",
+         "devMessage":"Incurred by hpotter at 2019-12-20 12:34:08"
+      }         
+    }]
 
 ##Delete Suspensions for Specific Policy and User      
-Get a trigger by its ID only if it's associated with the given notification ID. 
+Delete suspensions for the given policy ID and username.
 
 **Resource URL**     
-`/alerts/{alertId}/notifications/{notificationId}/triggers/{triggerId}`       
+`/policy/{pid}/user/{username}/suspension`       
 
 **Available Version**      
-2.0     
+1.0     
 
 **HTTP Method**   
-GET    
+DELETE    
 
 **Path Parameter**    
 
 |Name   |Type   |Description   |
 |---|---|---|
-|alertId   |biginteger   |   | 
-|notificationId   |biginteger   |   |    
-|triggerId   |biginteger   |   |
+|pid   |string   |policy ID   | 
+|username   |string   |username   |
 
+**Query Parameters**   
+
+|Name   |Type   |Description   |
+|---|---|---|
+|id   |string   |suspension ID   | 
+
+**Example Response Body**    
+
+    [{
+        "entity":{  
+         "type":"infraction",     =======>>>>>>  suspension is special type of infraction, don't feel confused
+         "id":1,
+         "createdById":1,
+         "createdDate":1472847819167,
+         "modifiedById":10,
+         "modifiedDate":1472847819167,
+         "value":10.0,
+         "policyId":1,
+         "userId":1,
+         "username":"hpotter",
+         "infractionTimestamp":100000,
+         "expirationTimestamp":-1
+      },
+      "meta":{  
+         "href":"TestHref",
+         "status":"200",
+         "verb":"DELETE",
+         "message":"Suspension deleted successfully.",
+         "uiMessage":"Suspension deleted successfully.",
+         "devMessage":"Suspension deleted successfully."
+      }         
+    }]
 
 ##Get Suspensions for Specific Policy   
-Disassociate all triggers from the notification having the given notification ID.
+Return all suspensions for the given policy ID.
 
 **Resource URL**     
-`/alerts/{alertId}/notifications/{notificationId}/triggers`       
+`/policy/{pid}/suspension`       
 
 **Available Version**      
-2.0     
-
-**HTTP Method**   
-DELETE    
-
-**Path Parameter**    
-
-|Name   |Type   |Description   |
-|---|---|---|
-|alertId   |biginteger   |   | 
-|notificationId   |biginteger   |   |
-
-##Delete Suspensions for Specific Policy      
-Get a trigger by its ID only if it's associated with the given notification ID. 
-
-**Resource URL**     
-`/alerts/{alertId}/notifications/{notificationId}/triggers/{triggerId}`       
-
-**Available Version**      
-2.0     
+1.0     
 
 **HTTP Method**   
 GET    
@@ -1169,38 +1272,144 @@ GET
 
 |Name   |Type   |Description   |
 |---|---|---|
-|alertId   |biginteger   |   | 
-|notificationId   |biginteger   |   |    
-|triggerId   |biginteger   |   |   
+|pid   |string   |policy ID   | 
 
+**Example Response Body**    
+
+    [{
+        "entity":{  
+         "type":"infraction",     =======>>>>>>  suspension is special type of infraction, don't feel confused
+         "id":1,
+         "createdById":1,
+         "createdDate":1472847819167,
+         "modifiedById":10,
+         "modifiedDate":1472847819167,
+         "value":10.0,
+         "policyId":1,
+         "userId":1,
+         "username":"hpotter",
+         "infractionTimestamp":100000,
+         "expirationTimestamp":-1
+      },
+      "meta":{  
+         "href":"TestHref",
+         "status":"200",
+         "verb":"GET",
+         "message":"Incurred by hpotter at 2019-12-20 12:34:08",
+         "uiMessage":"Incurred by hpotter at 2019-12-20 12:34:08",
+         "devMessage":"Incurred by hpotter at 2019-12-20 12:34:08"
+      }         
+    }]
+
+##Delete Suspensions for Specific Policy     
+Delete suspensions for the given policy ID.
+
+**Resource URL**     
+`/policy/{pid}/suspension`       
+
+**Available Version**      
+1.0     
+
+**HTTP Method**   
+DELETE    
+
+**Path Parameter**    
+
+|Name   |Type   |Description   |
+|---|---|---|
+|pid   |string   |policy ID   | 
+
+**Query Parameters**   
+
+|Name   |Type   |Description   |
+|---|---|---|
+|id   |string   |suspension ID   | 
+
+**Example Response Body**    
+
+    [{
+        "entity":{  
+         "type":"infraction",     =======>>>>>>  suspension is special type of infraction, don't feel confused
+         "id":1,
+         "createdById":1,
+         "createdDate":1472847819167,
+         "modifiedById":10,
+         "modifiedDate":1472847819167,
+         "value":10.0,
+         "policyId":1,
+         "userId":1,
+         "username":"hpotter",
+         "infractionTimestamp":100000,
+         "expirationTimestamp":-1
+      },
+      "meta":{  
+         "href":"TestHref",
+         "status":"200",
+         "verb":"DELETE",
+         "message":"Suspension deleted successfully.",
+         "uiMessage":"Suspension deleted successfully.",
+         "devMessage":"Suspension deleted successfully."
+      }         
+    }]
 
 ##Submit Metric for Specific Policy and User   
-Disassociate all triggers from the notification having the given notification ID.
+Submit metric data with the given policy ID and username.
 
 **Resource URL**     
-`/alerts/{alertId}/notifications/{notificationId}/triggers`       
+`/policy/{pid}/user/{username}/metric/{value}`       
 
 **Available Version**      
-2.0     
+1.0     
 
 **HTTP Method**   
-DELETE    
+POST    
 
 **Path Parameter**    
 
 |Name   |Type   |Description   |
 |---|---|---|
-|alertId   |biginteger   |   | 
-|notificationId   |biginteger   |   |
+|pid   |string   |policy ID   | 
+|username   |string   |username   |
+|value   |string   |metric value   |
+
+**Example Response Body**    
+
+    [{
+        "entity":{  
+         "type":"metric",     
+         "id":1,
+         "createdById":1,
+         "createdDate":1472847819167,
+         "modifiedById":10,
+         "modifiedDate":1472847819167,
+         "policyId":1,
+         "username":"hpotter",
+         "datapoints":{
+            "100000":1.0,
+            "200000":2.0,
+            "300000":3.0,      =======>>>>>>  5 dps returned in default
+            "400000":4.0,
+            "500000":5.0,
+         }
+      },
+      "meta":{  
+         "href":"TestHref",
+         "status":"200",
+         "verb":"POST",
+         "message":"This usage metric data was incurred by you.",
+         "uiMessage":"This usage metric data was incurred by you.",
+         "devMessage":"This usage metric data was incurred by you."
+      }         
+    }]
 
 ##Get Metric for Specific Policy and User      
-Get a trigger by its ID only if it's associated with the given notification ID. 
+Get metric data for the given policy ID and username. 
 
 **Resource URL**     
-`/alerts/{alertId}/notifications/{notificationId}/triggers/{triggerId}`       
+`/policy /{pid}/user/{username}/metric`       
 
 **Available Version**      
-2.0     
+1.0     
 
 **HTTP Method**   
 GET    
@@ -1209,6 +1418,38 @@ GET
 
 |Name   |Type   |Description   |
 |---|---|---|
-|alertId   |biginteger   |   | 
-|notificationId   |biginteger   |   |    
-|triggerId   |biginteger   |   |
+|pid   |string   |policy ID   | 
+|username   |string   |username   |  
+  
+**Query Parameter**    
+
+|Name   |Type   |Description   |
+|---|---|---|
+|start   |string   |start timestamp   | 
+|end   |string   |end timestamp   | 
+
+**Example Response Body**    
+
+    [{
+        "entity":{  
+         "type":"metric",     
+         "id":1,
+         "createdById":1,
+         "createdDate":1472847819167,
+         "modifiedById":10,
+         "modifiedDate":1472847819167,
+         "policyId":1,
+         "username":"hpotter",
+         "datapoints":{
+            "100000":1.0
+         }
+      },
+      "meta":{  
+         "href":"TestHref",
+         "status":"200",
+         "verb":"GET",
+         "message":"This usage metric data was incurred by you.",
+         "uiMessage":"This usage metric data was incurred by you.",
+         "devMessage":"This usage metric data was incurred by you."
+      }         
+    }]
