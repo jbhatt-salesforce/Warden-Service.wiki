@@ -23,8 +23,8 @@ The Infraction object encapsulates information used by warden to track user’s 
   "modifiedById": 1,
   "modifiedDate": 1444405128804,
   "user":user1,
-  "incurred":100000L,
+  "incurred":100000,
   "policyId":1,
-  "expires":-1L
+  "expires":-1
 }
 ```
