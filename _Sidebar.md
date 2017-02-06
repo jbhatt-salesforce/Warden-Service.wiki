@@ -12,7 +12,7 @@
   [Metric](Metric)                                  
   [User](User)      
 ## [Code Examples](Code-Examples)  
-## [Web Service API](Web Service API)  
+## [WaaS Web Service API](Web Service API)  
    * [/auth](Authentication Resource)
    * [/policy](Policy Resource)
    * [/management](Management Resource)
