@@ -1,4 +1,4 @@
-[Getting Started](getting Started)
+[Home](Home)
 ***
 ##Register
 Register customer service when start up warden service. Because the service and subsystem could be running on multiple hosts, customer should register callback port and let warden know the host and IP address as well. If user registers with warden for the first time, warden will create all the policies maintained on customer side. Otherwise, Warden will read policies and infraction history, then populate the internal cache data for user to retrieve. 
