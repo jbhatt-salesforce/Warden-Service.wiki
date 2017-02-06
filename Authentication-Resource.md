@@ -6,11 +6,14 @@ Provides methods to authenticate users.
 
 |Endpoint   |Method   |Description   |
 |---|---|---|
-|[auth/login](###/authlogin)   |POST   |Authenticates user    |  
-|[auth/logout](###/auth/logout)    |GET   |Terminates user  |     
+|[auth/login](#login)   |POST   |Authenticates user    |  
+|[auth/logout](#logout)    |GET   |Terminates user  |     
 
-##/auth/login    
+##Login    
 Authenticates a user session.   
+
+**Resource URL**   
+`/auth/login`
 
 **Available Version**  
 1.0
@@ -27,9 +30,12 @@ POST
 **Example Request**    
 `{"username":"abc","password":"xyz"}`
 
-***
-##/auth/logout
+
+##Logout
 Terminates a user session.   
+
+**Resource URL**   
+`/auth/logout`
 
 **Available Version**  
 1.0
