@@ -2,7 +2,7 @@
 ======
 ## [Home](Home)                   
 ## [User Guide](User Guide)     
-[Alerts](Alerts)         
+[Suspensions](Suspensions)         
 [Policies](Policies)          
 ## [Data Model](Data Model)    
   [Policy](Policy)       
