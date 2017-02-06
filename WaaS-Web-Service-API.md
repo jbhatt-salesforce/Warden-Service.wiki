@@ -29,7 +29,7 @@ All data is received as a JSON object. The Web API [Data Model](Data Model) prov
 
 | Resource  | Description  | Supported HTTPS Method  | Endpoint  |
 |---|---|---|---|
-|[Authentication](Authentication resource)   |Provides methods to authenticate users   |POST, GET   |/auth   |
+|[Authentication](Authentication Resource)   |Provides methods to authenticate users   |POST, GET   |/auth   |
 |[Management](Management Resource)   |Provides methods to manage the services   |PUT   |/management   |
 |[Policy](Policy Resource)   |Provides methods to manage policies   |PUT, POST, GET, DELETE   |/policy   |
 |[User](User Resource)   |Provides methods to query users' usage and infractions   |GET   |/user   |
