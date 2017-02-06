@@ -1,6 +1,6 @@
 # **Warden**
 ======
-[Home](Home)                   
+## [Home](Home)                   
 ## [User Guide](User Guide)     
 [Alerts](Alerts)         
 [Policies](Policies)          
